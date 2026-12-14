@@ -1,0 +1,55 @@
+\chapter{Referencial teórico}
+\label{cap:referencial}
+
+[Fundamentação teórica do trabalho.]
+
+\section{Citações}
+
+Citações diretas longas (mais de três linhas) usam o ambiente \verb|citacao|, com recuo de 4 cm e fonte menor:
+
+\begin{citacao}
+  Texto da citação direta com mais de três linhas, que será formatado com recuo e fonte reduzida, conforme a NBR 10520. \cite[p.~10]{gil2017}
+\end{citacao}
+
+\section{Figuras}
+
+A Figura~\ref{fig:exemplo} mostra o padrão ABNT: título acima, fonte abaixo.
+
+\begin{figure}[htb]
+  \caption{Exemplo de figura}
+  \label{fig:exemplo}
+  \begin{center}
+    % Substitua o quadro abaixo por: \includegraphics[width=0.6\textwidth]{figuras/sua-imagem.png}
+    \fbox{\rule{0pt}{4cm}\hspace{0.5\textwidth}}
+  \end{center}
+  \legend{Fonte: Elaborado pelo autor ([ano]).}
+\end{figure}
+
+\section{Tabelas}
+
+A Tabela~\ref{tab:exemplo} segue o padrão IBGE adotado pela ABNT.
+
+\begin{table}[htb]
+  \IBGEtab{%
+    \caption{Exemplo de tabela}%
+    \label{tab:exemplo}%
+  }{%
+    \begin{tabular}{ccc}
+      \toprule
+      Coluna A & Coluna B & Coluna C \\
+      \midrule
+      1 & 2 & 3 \\
+      4 & 5 & 6 \\
+      \bottomrule
+    \end{tabular}%
+  }{%
+    \fonte{Elaborado pelo autor ([ano]).}%
+  }
+\end{table}
+
+\section{Equações}
+
+\begin{equation}
+  E = mc^2
+  \label{eq:exemplo}
+\end{equation}

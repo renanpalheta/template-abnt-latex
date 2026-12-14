@@ -1,0 +1,8 @@
+% Fontes para XeLaTeX/LuaLaTeX: usa a fonte do sistema se existir;
+% caso contrário, cai para a equivalente livre (TeX Gyre).
+\usepackage{fontspec}
+\ifdefstring{\fonteABNT}{arial}{%
+  \IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{TeX Gyre Heros}}%
+}{%
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}%
+}

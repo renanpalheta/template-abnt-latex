@@ -1,0 +1,24 @@
+% =====================================================================
+%  Natureza do trabalho: define o texto da folha de rosto de acordo com
+%  \tipoDoTrabalho (config/dados.tex). Ajuste o texto se a sua
+%  instituição pedir outra redação.
+% =====================================================================
+\ifdefstring{\tipoDoTrabalho}{tcc}{%
+  \tipotrabalho{Trabalho de Conclusão de Curso (Graduação)}
+  \preambulo{Trabalho de Conclusão de Curso apresentado ao curso de \curso{} da \instituicaoCurta{}, como requisito parcial para obtenção do grau de \grau{}.}
+}{}
+
+\ifdefstring{\tipoDoTrabalho}{monografia}{%
+  \tipotrabalho{Monografia (Especialização)}
+  \preambulo{Monografia apresentada ao curso de \curso{} da \instituicaoCurta{}, como requisito parcial para obtenção do título de \grau{}.}
+}{}
+
+\ifdefstring{\tipoDoTrabalho}{dissertacao}{%
+  \tipotrabalho{Dissertação (Mestrado)}
+  \preambulo{Dissertação apresentada ao Programa de Pós-Graduação em \curso{} da \instituicaoCurta{}, como requisito parcial para obtenção do título de \grau{}.}
+}{}
+
+\ifdefstring{\tipoDoTrabalho}{tese}{%
+  \tipotrabalho{Tese (Doutorado)}
+  \preambulo{Tese apresentada ao Programa de Pós-Graduação em \curso{} da \instituicaoCurta{}, como requisito parcial para obtenção do título de \grau{}.}
+}{}

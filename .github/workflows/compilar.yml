@@ -1,0 +1,26 @@
+name: Compilar PDF
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        motor: [pdflatex, xelatex]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar com ${{ matrix.motor }}
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_xelatex: ${{ matrix.motor == 'xelatex' }}
+
+      - name: Guardar PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: trabalho-${{ matrix.motor }}
+          path: main.pdf

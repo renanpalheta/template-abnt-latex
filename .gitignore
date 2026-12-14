@@ -1,0 +1,28 @@
+# Arquivos auxiliares do LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.brf
+*.idx
+*.ilg
+*.ind
+*.loa
+*.lsg
+*.lsi
+*.xdv
+build/
+
+# PDF gerado (gere pelo CI ou localmente)
+main.pdf
+
+# Editores / sistema
+.DS_Store
+.vscode/

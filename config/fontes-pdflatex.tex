@@ -1,0 +1,11 @@
+% Fontes para pdfLaTeX: equivalentes livres de Times e Arial (TeX Gyre).
+% Todas as fontes são Type 1 (não dependem de cm-super).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}   % base (matemática e fallback)
+\usepackage{tgheros}   % sem serifa (títulos, folha de aprovação) / Arial
+\ifdefstring{\fonteABNT}{arial}{%
+  \renewcommand{\familydefault}{\sfdefault}%
+}{%
+  \usepackage{tgtermes}% Times
+}

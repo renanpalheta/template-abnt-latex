@@ -1,0 +1,101 @@
+% =====================================================================
+%  TEMPLATE ABNT PARA TRABALHOS ACADÊMICOS
+%  (TCC, monografia, dissertação, tese)
+%
+%  Base: classe abnTeX2. Compila com pdfLaTeX ou XeLaTeX (veja o README).
+%
+%  O que você precisa editar:
+%    config/dados.tex       -> título, autor, instituição, tipo de trabalho
+%    pre-textuais/          -> dedicatória, agradecimentos, resumo...
+%    capitulos/             -> o texto do trabalho
+%    referencias.bib        -> suas referências
+% =====================================================================
+\documentclass[
+  12pt,
+  openright,
+  oneside,
+  a4paper,
+  english,
+  brazil
+]{abntex2}
+
+% ---------- Pacotes ----------
+\usepackage{etoolbox}
+\usepackage{iftex}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{lastpage}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{pdfpages}          % inclusão de PDFs (ficha catalográfica, anexos)
+\usepackage[alf]{abntex2cite}  % citações e referências no padrão ABNT
+
+% ---------- Configuração do trabalho ----------
+\input{config/dados}           % 1) dados do seu trabalho
+\input{config/motor}           % 2) fontes de acordo com o motor (pdfLaTeX/XeLaTeX)
+\input{config/natureza}        % 3) texto da folha de rosto conforme o tipo
+\input{config/instituicao}     % 4) ajustes específicos da instituição
+
+% ---------- Layout ABNT (NBR 14724): margens 3-2-3-2 cm, espaçamento 1,5 ----------
+\setlrmarginsandblock{3cm}{2cm}{*}
+\setulmarginsandblock{3cm}{2cm}{*}
+\checkandfixthelayout
+\OnehalfSpacing
+\setlength{\parindent}{1.3cm}
+\setlength{\parskip}{0.2cm}
+\setcounter{tocdepth}{4}
+
+% ---------- Metadados do PDF e links ----------
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfcreator={LaTeX com abnTeX2},
+  pdfkeywords={ABNT, LaTeX, abnTeX2, trabalho acadêmico},
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  filecolor=black,
+  urlcolor=black,
+  bookmarksdepth=4,
+  pageanchor=false % evita o aviso de "page.1 duplicado" (capa e folha de rosto repetem a página 1)
+}
+\makeatother
+
+% =====================================================================
+\begin{document}
+\selectlanguage{brazil}
+\frenchspacing
+
+% ---------- Elementos pré-textuais ----------
+\input{pre-textuais/capa}
+\input{pre-textuais/folha-rosto}
+\input{pre-textuais/folha-aprovacao}
+\input{pre-textuais/dedicatoria}
+\input{pre-textuais/agradecimentos}
+\input{pre-textuais/epigrafe}
+\input{pre-textuais/resumo}
+\input{pre-textuais/abstract}
+\input{pre-textuais/listas}
+
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ---------- Elementos textuais ----------
+\textual
+\input{capitulos/01-introducao}
+\input{capitulos/02-referencial-teorico}
+\input{capitulos/03-metodologia}
+\input{capitulos/04-resultados}
+\input{capitulos/05-conclusao}
+
+% ---------- Elementos pós-textuais ----------
+\postextual
+\bibliography{referencias}
+\input{pos-textuais/apendices}
+\input{pos-textuais/anexos}
+
+\end{document}
