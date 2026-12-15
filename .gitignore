@@ -26,3 +26,7 @@ main.pdf
 # Editores / sistema
 .DS_Store
 .vscode/
+
+# Fontes de pesquisa: PDFs de terceiros ficam só na sua máquina
+fontes/*
+!fontes/README.md
