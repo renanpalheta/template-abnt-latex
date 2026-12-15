@@ -33,6 +33,7 @@
 | [✨ Por que usar](#por-que) | [🚀 Começando](#comecando) | [🧩 Passo a passo](#passo-a-passo) |
 | [🔀 Qual motor escolher](#motor) | [🛠️ Instalação](#instalacao) | [⚙️ Compilação e CI/CD](#cicd) |
 | [🧑‍💻 VSCode](#vscode) | [🩺 Problemas comuns](#problemas) | [🤝 Contribuindo](#contribuindo) |
+| [🤖 Claude Code](#claude-code) | | |
 
 <a id="por-que"></a>
 ## ✨ Por que usar
@@ -81,6 +82,8 @@ flowchart LR
 ├── referencias.bib               # 👉 EDITE: suas referências
 ├── figuras/                      # imagens
 ├── anexos/                       # PDFs que serão incluídos como anexo
+├── fontes/                       # 👉 seus PDFs de pesquisa (ficam só na sua máquina)
+├── CLAUDE.md                     # regras para quem usa o Claude Code no projeto
 └── .github/workflows/            # pipeline que compila o PDF
 ```
 
@@ -167,6 +170,40 @@ O LaTeX não lê PDFs para gerar citações. As referências vêm do arquivo `re
 ### 4️⃣ Ajuste para a sua instituição
 
 Use `config/instituicao.tex` para margens, espaçamento, recuos e capa personalizada. Ele é carregado por último e sobrescreve os padrões.
+
+<a id="claude-code"></a>
+## 🤖 Escrevendo com o Claude Code (opcional)
+
+Se você usa o [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), pode abri-lo na pasta do projeto e trabalhar as ideias do trabalho pelo terminal. O arquivo `CLAUDE.md` da raiz já explica ao Claude Code como o projeto funciona.
+
+```bash
+cd template-abnt-latex
+claude
+```
+
+### 🔄 Das fontes ao documento
+
+```mermaid
+flowchart LR
+    A["📚 PDFs em fontes/<br/>(só na sua máquina)"] --> B["🤖 Claude Code<br/>lê, resume e localiza trechos"]
+    B --> C["✍️ Você escreve em capitulos/"]
+    C --> D["🔖 citação + referencias.bib"]
+    D --> E["🔧 latexmk"]
+    E --> F["📄 main.pdf"]
+```
+
+1. **Guarde** os PDFs de pesquisa na pasta `fontes/` (veja o [`fontes/README.md`](fontes/README.md)). O `.gitignore` impede que eles vão para o GitHub.
+2. **Peça ajuda** ao Claude Code para resumir um artigo, achar um trecho ou relacionar as fontes ao seu tema.
+3. **Escreva** a ideia ou citação no capítulo em `capitulos/` e registre a obra em `referencias.bib`.
+4. **Cite** com `\cite{chave}` ou `\citeonline{chave}` e **gere** o documento com `latexmk -pdf main.tex`.
+
+> [!IMPORTANT]
+> **Cuidados ao usar IA no seu trabalho**
+> - 🔎 **Confira tudo no PDF.** Trechos, números e citações resumidos pela IA precisam ser verificados na fonte, e nenhuma referência deve entrar sem que você a tenha encontrado.
+> - 📝 **A autoria é sua.** Toda ideia de uma fonte precisa de citação. Parafrasear sem citar é plágio.
+> - 🏛️ **Veja a política da sua instituição** sobre uso de IA em trabalhos acadêmicos: algumas exigem declarar o uso ou limitam o que pode ser gerado.
+> - 🔒 **Dados sensíveis:** se o trabalho tiver dados confidenciais ou de pesquisa com pessoas, confirme que podem ser enviados a uma ferramenta de IA.
+> - 🔑 **Conta própria:** cada pessoa usa o seu acesso ao Claude Code; este template não inclui isso.
 
 <a id="motor"></a>
 ## 🔀 Qual motor escolher?
